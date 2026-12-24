@@ -263,6 +263,8 @@ spec:
     # Declared shift (operator >= v1.7.74 renders it into the gateway's cron table;
     # replaces deploy/agents/40-cron-setup.sh, which stays as the manual fallback).
     - name: ub-scout-daily
-      cron: "20 13 * * *"
+      # Clear of the gateway's key rewrite (every 30 minutes, at :21:30 and :51:30 since 19 Dec 2026): the reload cuts the tools of
+      # every shift that runs in that moment. A shift takes about three minutes.
+      cron: "28 13 * * *"
       message: |
         Shift trigger (daily): run your directory pass per your system prompt. Start with newsroom_snapshot.
