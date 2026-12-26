@@ -239,9 +239,11 @@ spec:
   # useless.
   #
   # Connecting is not a privilege: the Kuadrant gateway IS the governance
-  # point, and what an agent may call is policy enforced there. The broker
-  # holds the credentials (the GitHub App token is rotated every 30m via
-  # ESO from Vault), so the agent never sees one.
+  # point, and what an agent may call is policy enforced there. The GitHub
+  # tool server adds GitHub's own token (renewed every 30 minutes); this desk
+  # only holds a key of its own that opens that one server and never changes
+  # (upstreambeat-anchor-agent-gitops, base/mcp-caller.yaml). A key that
+  # changes may not go in here: every renewal cuts the tools of running shifts.
   tools:
     # explicit allow-list: web_search is NOT in the runtime default profile
     # browser = the real Chromium on the VM node-host (see the gateway's nodeHostRef)
@@ -251,8 +253,8 @@ spec:
         url: http://mcp-gateway-data-science-gateway-class.agent-office.svc.cluster.local/mcp
         type: http
         headers:
-          Authorization: "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
-        envFromSecret: github-mcp-installation-token
+          Authorization: "Bearer ${MCP_CALLER_KEY}"
+        envFromSecret: upstreambeat-newsdesk-mcp-caller
       - name: newsroom
         url: http://newsroom-mcp.upstreambeat.svc.cluster.local/mcp
         type: http
